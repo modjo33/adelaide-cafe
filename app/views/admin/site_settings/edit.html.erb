@@ -1,0 +1,155 @@
+<% content_for :page_header do %>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">Modifier les parametres</h1>
+<% end %>
+
+<%= form_with model: @site_setting, url: admin_site_settings_path, method: :patch, class: "space-y-6" do |form| %>
+  <% if @site_setting.errors.any? %>
+    <div class="rounded-md bg-red-50 p-4">
+      <ul class="text-sm text-red-700 list-disc list-inside">
+        <% @site_setting.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- General Info -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Informations generales</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-6">
+        <div class="sm:col-span-3">
+          <%= form.label :restaurant_name, "Nom du restaurant", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :restaurant_name, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-3">
+          <%= form.label :phone, "Telephone", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :phone, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-3">
+          <%= form.label :email, "Email", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :email, type: :email, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-3">
+          <%= form.label :instagram_url, "URL Instagram", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :instagram_url, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "https://instagram.com/adelaide_cafe" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-6">
+          <%= form.label :address, "Adresse", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :address, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Section Hero (page d'accueil)</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-6">
+        <div class="sm:col-span-3">
+          <%= form.label :hero_title, "Titre Hero", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :hero_title, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "L'Adelaide Cafe" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-3">
+          <%= form.label :hero_subtitle, "Sous-titre Hero", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :hero_subtitle, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "Bar & Food" %>
+          </div>
+        </div>
+
+        <div class="sm:col-span-6">
+          <%= form.label :hero_image, "Image Hero", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2 flex items-center gap-x-4">
+            <% if @site_setting.hero_image.attached? %>
+              <%= image_tag @site_setting.hero_image.variant(:medium), class: "h-32 rounded-lg object-cover" %>
+            <% else %>
+              <div class="h-32 w-48 rounded-lg bg-gray-100 flex items-center justify-center">
+                <svg class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+            <% end %>
+            <%= form.file_field :hero_image, accept: "image/*", class: "block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-terracotta-50 file:text-terracotta-700 hover:file:bg-terracotta-100" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Maps -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Google Maps</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <%= form.label :google_maps_embed_url, "URL d'integration Google Maps", class: "block text-sm font-medium leading-6 text-gray-900" %>
+      <div class="mt-2">
+        <%= form.text_area :google_maps_embed_url, rows: 3, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "https://www.google.com/maps/embed?pb=..." %>
+      </div>
+      <p class="mt-2 text-xs text-gray-500">Collez l'URL d'integration de Google Maps (depuis "Partager" > "Integrer une carte")</p>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">SEO</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <div class="space-y-6">
+        <div>
+          <%= form.label :meta_description, "Meta description", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_area :meta_description, rows: 2, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "Description du site pour les moteurs de recherche (150-160 caractères)" %>
+          </div>
+        </div>
+
+        <div>
+          <%= form.label :meta_keywords, "Mots-cles", class: "block text-sm font-medium leading-6 text-gray-900" %>
+          <div class="mt-2">
+            <%= form.text_field :meta_keywords, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6 px-3", placeholder: "restaurant, cafe, beautiran, brunch, burger..." %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Content -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Contenu "Notre Histoire"</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <%= form.label :about_content, "Texte de presentation (page Notre Histoire)", class: "block text-sm font-medium leading-6 text-gray-900 mb-2" %>
+      <%= form.rich_text_area :about_content, class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-terracotta-600 sm:text-sm sm:leading-6" %>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="flex items-center justify-end gap-x-6">
+    <%= link_to "Annuler", admin_site_settings_path, class: "text-sm font-semibold leading-6 text-gray-900" %>
+    <%= form.submit "Enregistrer les modifications", class: "rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500 cursor-pointer" %>
+  </div>
+<% end %>

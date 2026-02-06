@@ -1,0 +1,353 @@
+<% content_for :title, "Notre Histoire - L'Adelaide Cafe | Fanny & Alexandra" %>
+<% content_for :meta_description, "Decouvrez l'histoire de L'Adelaide Cafe a Beautiran : deux amies de retour d'Australie qui reprennent le Cafe de la Gare pour en faire un lieu de vie chaleureux." %>
+<% content_for :og_type, "article" %>
+
+<% content_for :head do %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "Notre Histoire - L'Adelaide Cafe",
+    "description": "L'histoire de L'Adelaide Cafe, fonde par Fanny et Alexandra apres leur retour d'Australie",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "L'Adelaide Cafe",
+      "foundingDate": "2023",
+      "founders": [
+        {
+          "@type": "Person",
+          "name": "Fanny"
+        },
+        {
+          "@type": "Person",
+          "name": "Alexandra"
+        }
+      ],
+      "description": "Cafe-restaurant chaleureux proposant une cuisine fait maison avec des produits frais et de saison",
+      "location": {
+        "@type": "Place",
+        "name": "Beautiran",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Beautiran",
+          "postalCode": "33640",
+          "addressCountry": "FR"
+        }
+      }
+    }
+  }
+  </script>
+<% end %>
+
+<!-- Hero Section -->
+<section class="relative py-20 bg-gradient-to-br from-brun-700 to-brun-800 text-white overflow-hidden">
+  <!-- Decorative -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta-500 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-olive-500 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left">
+        <span class="inline-block px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-6">
+          Notre Histoire
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold mb-6 leading-tight">
+          Deux amies,<br>
+          <span class="text-terracotta-400">une passion,</span><br>
+          un cafe
+        </h1>
+        <p class="text-lg text-beige-200 leading-relaxed max-w-xl">
+          L'histoire d'un reve ne a l'autre bout du monde et realise au coeur de Beautiran.
+        </p>
+      </div>
+
+      <!-- Image principale -->
+      <div class="relative">
+        <div class="aspect-[4/3] bg-gradient-to-br from-brun-600 to-brun-700 rounded-2xl overflow-hidden shadow-2xl">
+          <% if @site_settings.about_image.attached? %>
+            <%= image_tag @site_settings.about_image.variant(:large), class: "w-full h-full object-cover" %>
+          <% else %>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center p-8">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                  <svg class="w-12 h-12 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <p class="text-white/60 font-medium">Photo de Fanny & Alexandra</p>
+                <p class="text-sm text-white/40 mt-1">A personnaliser</p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <!-- Accent -->
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-terracotta-500 rounded-xl -z-10"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="py-20 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="section-title">De Adelaide a Beautiran</h2>
+      <p class="text-brun-600 max-w-2xl mx-auto">
+        Le voyage qui a tout change
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <!-- Line -->
+      <div class="absolute left-8 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-0.5 bg-beige-300"></div>
+
+      <!-- Item 1 - L'Australie -->
+      <div class="relative mb-12">
+        <div class="flex items-center md:justify-center mb-4">
+          <div class="w-16 h-16 bg-terracotta-100 rounded-full flex items-center justify-center z-10 border-4 border-white shadow-lg">
+            <svg class="w-8 h-8 text-terracotta-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div class="ml-24 md:ml-0 md:grid md:grid-cols-2 md:gap-8">
+          <div class="md:text-right md:pr-12">
+            <span class="text-terracotta-600 font-semibold">L'aventure australienne</span>
+            <h3 class="font-serif text-xl font-bold text-brun-800 mt-1">Adelaide, Australie</h3>
+          </div>
+          <div class="md:pl-12 mt-2 md:mt-0">
+            <p class="text-brun-600">
+              C'est a Adelaide, en Australie-Meridionale, que Fanny et Alexandra ont decouvert la veritable culture cafe : des lieux de vie chaleureux ou l'on prend le temps de savourer un bon cafe, un brunch gourmand et des moments de convivialite.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 - Le Reve -->
+      <div class="relative mb-12">
+        <div class="flex items-center md:justify-center mb-4">
+          <div class="w-16 h-16 bg-olive-100 rounded-full flex items-center justify-center z-10 border-4 border-white shadow-lg">
+            <svg class="w-8 h-8 text-olive-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+        </div>
+        <div class="ml-24 md:ml-0 md:grid md:grid-cols-2 md:gap-8">
+          <div class="md:text-right md:pr-12">
+            <span class="text-olive-600 font-semibold">La naissance d'un projet</span>
+            <h3 class="font-serif text-xl font-bold text-brun-800 mt-1">Un reve partage</h3>
+          </div>
+          <div class="md:pl-12 mt-2 md:mt-0">
+            <p class="text-brun-600">
+              Entre deux flat whites et des brunches genereux, un reve est ne : ouvrir leur propre cafe, un lieu qui melerait l'esprit decontracte de la culture australienne et la convivialite francaise.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 - Le Retour -->
+      <div class="relative mb-12">
+        <div class="flex items-center md:justify-center mb-4">
+          <div class="w-16 h-16 bg-brun-100 rounded-full flex items-center justify-center z-10 border-4 border-white shadow-lg">
+            <svg class="w-8 h-8 text-brun-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+        </div>
+        <div class="ml-24 md:ml-0 md:grid md:grid-cols-2 md:gap-8">
+          <div class="md:text-right md:pr-12">
+            <span class="text-brun-600 font-semibold">Le retour en France</span>
+            <h3 class="font-serif text-xl font-bold text-brun-800 mt-1">Beautiran</h3>
+          </div>
+          <div class="md:pl-12 mt-2 md:mt-0">
+            <p class="text-brun-600">
+              De retour en France, elles decouvrent que le Cafe de la Gare de Beautiran cherche de nouveaux repreneurs. C'est le declic : ce lieu historique du village, face a la gare, correspond parfaitement a leur vision.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 - L'Ouverture -->
+      <div class="relative">
+        <div class="flex items-center md:justify-center mb-4">
+          <div class="w-16 h-16 bg-terracotta-500 rounded-full flex items-center justify-center z-10 border-4 border-white shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+        </div>
+        <div class="ml-24 md:ml-0 md:grid md:grid-cols-2 md:gap-8">
+          <div class="md:text-right md:pr-12">
+            <span class="text-terracotta-600 font-semibold">Juin 2024</span>
+            <h3 class="font-serif text-xl font-bold text-brun-800 mt-1">L'Adelaide Cafe ouvre ses portes</h3>
+          </div>
+          <div class="md:pl-12 mt-2 md:mt-0">
+            <p class="text-brun-600">
+              En hommage a la ville qui a vu naitre leur reve, le Cafe de la Gare devient L'Adelaide Cafe. Un nouveau chapitre commence, melant inspirations australiennes et terroir francais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy Section -->
+<section class="py-20 bg-beige-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="section-title">Notre Philosophie</h2>
+      <p class="text-brun-600 max-w-2xl mx-auto">
+        Les valeurs qui guident chacune de nos assiettes
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Fait Maison -->
+      <div class="text-center">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-terracotta-100 to-terracotta-200 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-10 h-10 text-terracotta-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-brun-800 mb-3">100% Fait Maison</h3>
+        <p class="text-brun-600">
+          Chaque plat est prepare sur place avec amour. Pas de plats industriels, pas de raccourcis : que du fait maison, de l'entree au dessert.
+        </p>
+      </div>
+
+      <!-- Produits Frais -->
+      <div class="text-center">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-olive-100 to-olive-200 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-10 h-10 text-olive-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-brun-800 mb-3">Produits Frais & Locaux</h3>
+        <p class="text-brun-600">
+          Nous privilegions les circuits courts et les producteurs locaux. Nos menus evoluent au fil des saisons pour vous offrir le meilleur.
+        </p>
+      </div>
+
+      <!-- Convivialite -->
+      <div class="text-center">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-brun-100 to-brun-200 rounded-full flex items-center justify-center shadow-lg">
+          <svg class="w-10 h-10 text-brun-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-brun-800 mb-3">Convivialite</h3>
+        <p class="text-brun-600">
+          Plus qu'un restaurant, L'Adelaide Cafe est un lieu de vie ou l'on se sent bien. Un endroit pour se retrouver, echanger et partager.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Section -->
+<section class="py-20 bg-gradient-to-br from-terracotta-600 to-terracotta-700 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-brun-900 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <svg class="w-12 h-12 mx-auto mb-6 text-white/30" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+    </svg>
+    <blockquote class="text-2xl sm:text-3xl font-serif font-medium leading-relaxed mb-8">
+      On voulait creer un endroit ou les gens se sentent comme a la maison, ou chaque repas est un moment de bonheur simple et authentique.
+    </blockquote>
+    <cite class="text-lg text-terracotta-200 not-italic">
+      - Fanny & Alexandra, fondatrices de L'Adelaide Cafe
+    </cite>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="section-title">Les Fondatrices</h2>
+      <p class="text-brun-600 max-w-2xl mx-auto">
+        Deux amies unies par la passion de la bonne cuisine
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+      <!-- Fanny -->
+      <div class="text-center">
+        <div class="w-48 h-48 mx-auto mb-6 bg-gradient-to-br from-terracotta-100 to-beige-100 rounded-full overflow-hidden shadow-lg">
+          <% if @site_settings.founder_fanny_photo.attached? %>
+            <%= image_tag @site_settings.founder_fanny_photo.variant(:medium), class: "w-full h-full object-cover" %>
+          <% else %>
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="text-center">
+                <svg class="w-16 h-16 mx-auto text-terracotta-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <p class="text-sm text-terracotta-400 mt-2">Photo</p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-brun-800 mb-2">Fanny</h3>
+        <p class="text-terracotta-600 font-medium mb-4">Co-fondatrice</p>
+        <p class="text-brun-600">
+          Passionnee de cuisine depuis toujours, Fanny apporte sa creativite et son amour des saveurs a chaque plat de L'Adelaide.
+        </p>
+      </div>
+
+      <!-- Alexandra -->
+      <div class="text-center">
+        <div class="w-48 h-48 mx-auto mb-6 bg-gradient-to-br from-olive-100 to-beige-100 rounded-full overflow-hidden shadow-lg">
+          <% if @site_settings.founder_alexandra_photo.attached? %>
+            <%= image_tag @site_settings.founder_alexandra_photo.variant(:medium), class: "w-full h-full object-cover" %>
+          <% else %>
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="text-center">
+                <svg class="w-16 h-16 mx-auto text-olive-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <p class="text-sm text-olive-400 mt-2">Photo</p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-brun-800 mb-2">Alexandra</h3>
+        <p class="text-olive-600 font-medium mb-4">Co-fondatrice</p>
+        <p class="text-brun-600">
+          Avec son energie communicative et son sens de l'accueil, Alexandra fait de chaque visite a L'Adelaide un moment special.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-beige-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="section-title">Venez ecrire la suite avec nous</h2>
+    <p class="text-brun-600 text-lg mb-8 max-w-2xl mx-auto">
+      L'Adelaide Cafe, c'est aussi votre histoire. Rejoignez-nous pour un cafe, un brunch ou un diner, et devenez partie prenante de l'aventure.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <button data-action="click->reservation-modal#open" class="btn-primary text-lg">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Reserver une table
+      </button>
+      <%= link_to carte_path, class: "btn-secondary text-lg" do %>
+        Decouvrir la carte
+        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      <% end %>
+    </div>
+  </div>
+</section>

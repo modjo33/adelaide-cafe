@@ -1,0 +1,127 @@
+<% content_for :page_header do %>
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+        <% if params[:category_id].present? && @menu_items.any? %>
+          Plats - <%= @menu_items.first.menu_category.name %>
+        <% else %>
+          Tous les plats
+        <% end %>
+      </h1>
+    </div>
+    <div class="flex space-x-3">
+      <%= link_to admin_menu_categories_path, class: "rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
+        Voir les categories
+      <% end %>
+      <%= link_to new_admin_menu_item_path(category_id: params[:category_id]), class: "rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500" do %>
+        Nouveau plat
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<!-- Category filter -->
+<div class="mb-6">
+  <div class="flex flex-wrap gap-2">
+    <%= link_to "Tous", admin_menu_items_path, class: "rounded-full px-3 py-1.5 text-sm font-medium #{params[:category_id].blank? ? 'bg-terracotta-600 text-white' : 'bg-white text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50'}" %>
+    <% MenuCategory.ordered.each do |cat| %>
+      <%= link_to cat.name, admin_menu_items_path(category_id: cat.id), class: "rounded-full px-3 py-1.5 text-sm font-medium #{params[:category_id].to_s == cat.id.to_s ? 'bg-terracotta-600 text-white' : 'bg-white text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50'}" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="bg-white shadow rounded-lg">
+  <% if @menu_items.any? %>
+    <ul role="list" class="divide-y divide-gray-200">
+      <% @menu_items.each_with_index do |item, index| %>
+        <li class="px-4 py-4 sm:px-6 <%= item.available ? '' : 'bg-gray-50' %>">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center min-w-0 gap-x-4">
+              <!-- Position controls -->
+              <div class="flex flex-col space-y-1">
+                <% scoped_items = params[:category_id].present? ? @menu_items : @menu_items.where(menu_category_id: item.menu_category_id) %>
+                <% unless index == 0 || (params[:category_id].blank? && @menu_items[index-1]&.menu_category_id != item.menu_category_id) %>
+                  <%= link_to move_up_admin_menu_item_path(item, category_id: params[:category_id]), data: { turbo_method: :patch }, class: "text-gray-400 hover:text-gray-600" do %>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+                    </svg>
+                  <% end %>
+                <% end %>
+                <% unless index == @menu_items.length - 1 || (params[:category_id].blank? && @menu_items[index+1]&.menu_category_id != item.menu_category_id) %>
+                  <%= link_to move_down_admin_menu_item_path(item, category_id: params[:category_id]), data: { turbo_method: :patch }, class: "text-gray-400 hover:text-gray-600" do %>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  <% end %>
+                <% end %>
+              </div>
+
+              <!-- Photo -->
+              <div class="h-16 w-16 flex-shrink-0 rounded-lg bg-gray-100 overflow-hidden">
+                <% if item.photo.attached? %>
+                  <%= image_tag item.photo.variant(:thumb), class: "h-full w-full object-cover" %>
+                <% else %>
+                  <div class="h-full w-full flex items-center justify-center text-gray-400">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                <% end %>
+              </div>
+
+              <!-- Info -->
+              <div class="min-w-0 flex-auto">
+                <p class="text-sm font-semibold leading-6 text-gray-900">
+                  <%= item.name %>
+                  <% if item.vegetarian %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Veggie</span>
+                  <% end %>
+                  <% unless item.available %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">Indisponible</span>
+                  <% end %>
+                </p>
+                <p class="mt-1 text-xs leading-5 text-gray-500">
+                  <% if params[:category_id].blank? %>
+                    <span class="font-medium"><%= item.menu_category.name %></span> -
+                  <% end %>
+                  <%= item.formatted_price %>
+                  <% if item.description.present? %>
+                    - <%= truncate(item.description, length: 40) %>
+                  <% end %>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+              <%= link_to toggle_available_admin_menu_item_path(item), data: { turbo_method: :patch }, class: "text-sm #{item.available ? 'text-red-600 hover:text-red-900' : 'text-green-600 hover:text-green-900'}" do %>
+                <%= item.available ? "Masquer" : "Afficher" %>
+              <% end %>
+              <%= link_to edit_admin_menu_item_path(item), class: "text-terracotta-600 hover:text-terracotta-900" do %>
+                Modifier
+              <% end %>
+              <%= link_to admin_menu_item_path(item), data: { turbo_method: :delete, turbo_confirm: "Supprimer ce plat ?" }, class: "text-red-600 hover:text-red-900" do %>
+                Supprimer
+              <% end %>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="text-center py-12">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+      </svg>
+      <h3 class="mt-2 text-sm font-semibold text-gray-900">Aucun plat</h3>
+      <p class="mt-1 text-sm text-gray-500">Commencez par ajouter des plats a votre carte.</p>
+      <div class="mt-6">
+        <%= link_to new_admin_menu_item_path(category_id: params[:category_id]), class: "inline-flex items-center rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500" do %>
+          <svg class="-ml-0.5 mr-1.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+          </svg>
+          Nouveau plat
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

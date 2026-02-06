@@ -1,0 +1,168 @@
+<% content_for :page_header do %>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">Tableau de bord</h1>
+<% end %>
+
+<!-- Stats -->
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Categories -->
+  <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+    <dt class="truncate text-sm font-medium text-gray-500">Categories</dt>
+    <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @menu_categories_count %></dd>
+    <%= link_to "Gerer", admin_menu_categories_path, class: "mt-2 inline-block text-sm text-terracotta-600 hover:text-terracotta-800" %>
+  </div>
+
+  <!-- Plats -->
+  <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+    <dt class="truncate text-sm font-medium text-gray-500">Plats</dt>
+    <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @menu_items_count %></dd>
+    <%= link_to "Gerer", admin_menu_items_path, class: "mt-2 inline-block text-sm text-terracotta-600 hover:text-terracotta-800" %>
+  </div>
+
+  <!-- Photos -->
+  <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+    <dt class="truncate text-sm font-medium text-gray-500">Photos galerie</dt>
+    <dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-900"><%= @gallery_images_count %></dd>
+    <%= link_to "Gerer", admin_gallery_images_path, class: "mt-2 inline-block text-sm text-terracotta-600 hover:text-terracotta-800" %>
+  </div>
+
+  <!-- Plat du jour -->
+  <div class="overflow-hidden rounded-lg bg-white px-4 py-5 shadow sm:p-6">
+    <dt class="truncate text-sm font-medium text-gray-500">Plat du jour</dt>
+    <dd class="mt-1 text-xl font-semibold tracking-tight text-gray-900">
+      <% if @daily_special %>
+        <%= @daily_special.title %>
+      <% else %>
+        <span class="text-gray-400">Non defini</span>
+      <% end %>
+    </dd>
+    <%= link_to "Gerer", admin_daily_specials_path, class: "mt-2 inline-block text-sm text-terracotta-600 hover:text-terracotta-800" %>
+  </div>
+</div>
+
+<!-- Site Images Status -->
+<% images_status = @site_settings.site_images_status %>
+<div class="mt-8">
+  <div class="overflow-hidden rounded-lg bg-white shadow">
+    <div class="px-4 py-5 sm:p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <% if images_status[:missing] == 0 %>
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            <% else %>
+              <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+            <% end %>
+          </div>
+          <div class="ml-4">
+            <h3 class="text-lg font-medium text-gray-900">Images du site</h3>
+            <p class="text-sm text-gray-500">
+              <span class="font-semibold <%= images_status[:missing] == 0 ? 'text-green-600' : 'text-amber-600' %>">
+                <%= images_status[:present] %> / <%= images_status[:total] %>
+              </span>
+              images configurees
+            </p>
+          </div>
+        </div>
+        <%= link_to admin_site_images_path, class: "inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" do %>
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Gerer les images
+        <% end %>
+      </div>
+
+      <% if images_status[:missing] > 0 %>
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-sm text-gray-600 mb-2">Images manquantes :</p>
+          <div class="flex flex-wrap gap-2">
+            <% @site_settings.missing_images.each do |key, info| %>
+              <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+                <%= info[:name] %>
+              </span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="mt-8">
+  <h2 class="text-lg font-medium text-gray-900 mb-4">Actions rapides</h2>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <%= link_to new_admin_menu_item_path, class: "relative flex items-center space-x-3 rounded-lg border border-gray-300 bg-white px-6 py-5 shadow-sm hover:border-terracotta-400" do %>
+      <div class="flex-shrink-0">
+        <svg class="h-10 w-10 text-terracotta-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-medium text-gray-900">Ajouter un plat</p>
+        <p class="text-sm text-gray-500">Creer un nouveau plat dans la carte</p>
+      </div>
+    <% end %>
+
+    <%= link_to new_admin_daily_special_path, class: "relative flex items-center space-x-3 rounded-lg border border-gray-300 bg-white px-6 py-5 shadow-sm hover:border-terracotta-400" do %>
+      <div class="flex-shrink-0">
+        <svg class="h-10 w-10 text-olive-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-medium text-gray-900">Definir le plat du jour</p>
+        <p class="text-sm text-gray-500">Creer la suggestion du jour</p>
+      </div>
+    <% end %>
+
+    <%= link_to new_admin_gallery_image_path, class: "relative flex items-center space-x-3 rounded-lg border border-gray-300 bg-white px-6 py-5 shadow-sm hover:border-terracotta-400" do %>
+      <div class="flex-shrink-0">
+        <svg class="h-10 w-10 text-brun-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-medium text-gray-900">Ajouter une photo</p>
+        <p class="text-sm text-gray-500">Ajouter une image a la galerie</p>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Site Info -->
+<div class="mt-8">
+  <h2 class="text-lg font-medium text-gray-900 mb-4">Informations du site</h2>
+  <div class="overflow-hidden rounded-lg bg-white shadow">
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Restaurant</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_settings.restaurant_name %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Telephone</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_settings.phone %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Adresse</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_settings.address %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Email</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_settings.email || "Non defini" %></dd>
+        </div>
+      </dl>
+      <div class="mt-6">
+        <%= link_to "Modifier les parametres", edit_admin_site_settings_path, class: "text-sm font-medium text-terracotta-600 hover:text-terracotta-800" %>
+      </div>
+    </div>
+  </div>
+</div>

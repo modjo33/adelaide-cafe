@@ -1,0 +1,197 @@
+<% content_for :title, "La Carte - L'Adelaide Cafe | Menu et Tarifs" %>
+<% content_for :meta_description, "Decouvrez la carte de L'Adelaide Cafe : brunch, dejeuners, aperitifs, desserts et service traiteur. Cuisine fait maison avec des produits frais et de saison." %>
+
+<% content_for :head do %>
+  <%= menu_schema(@menu_categories, menu_name: "Carte L'Adelaide Cafe") if @menu_categories.present? %>
+<% end %>
+
+<!-- Hero Section -->
+<section class="relative py-20 <%= @site_settings.carte_header_image.attached? ? 'bg-brun-800' : 'bg-gradient-to-br from-beige-100 to-terracotta-50' %>">
+  <% if @site_settings.carte_header_image.attached? %>
+    <div class="absolute inset-0">
+      <%= image_tag @site_settings.carte_header_image.variant(:large), class: "w-full h-full object-cover opacity-40" %>
+    </div>
+  <% else %>
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-terracotta-200/30 rounded-full blur-3xl"></div>
+    </div>
+  <% end %>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="inline-block px-4 py-2 <%= @site_settings.carte_header_image.attached? ? 'bg-white/20 text-white' : 'bg-terracotta-100 text-terracotta-700' %> rounded-full text-sm font-medium mb-6">
+      Fait maison
+    </span>
+    <h1 class="text-4xl sm:text-5xl font-serif font-bold <%= @site_settings.carte_header_image.attached? ? 'text-white' : 'text-brun-800' %> mb-6">
+      Notre Carte
+    </h1>
+    <p class="text-lg <%= @site_settings.carte_header_image.attached? ? 'text-white/90' : 'text-brun-600' %> max-w-2xl mx-auto">
+      Cuisine gourmande et genereuse, preparee avec des produits frais et de saison. Tous nos plats sont faits maison avec amour.
+    </p>
+  </div>
+</section>
+
+<!-- Daily Special Banner -->
+<% if @daily_special %>
+  <section class="bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center mb-4 md:mb-0">
+          <svg class="h-8 w-8 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+          <div>
+            <p class="text-sm font-medium uppercase tracking-wide text-terracotta-100">Suggestion du jour</p>
+            <h3 class="text-xl font-bold"><%= @daily_special.title %></h3>
+          </div>
+        </div>
+        <% if @daily_special.price.present? %>
+          <span class="text-2xl font-bold"><%= @daily_special.formatted_price %></span>
+        <% end %>
+      </div>
+      <% if @daily_special.description.present? %>
+        <p class="mt-2 text-terracotta-100"><%= @daily_special.description %></p>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<!-- Menu Navigation -->
+<% if @menu_categories.any? %>
+  <nav class="sticky z-40 bg-white shadow-sm <%= admin_signed_in? ? 'top-[7.5rem]' : 'top-20' %>">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex overflow-x-auto py-4 gap-2 scrollbar-hide">
+        <% @menu_categories.each_with_index do |category, index| %>
+          <a href="#category-<%= category.id %>" class="flex-shrink-0 px-4 py-2 <%= index == 0 ? 'bg-terracotta-100 text-terracotta-700' : 'bg-beige-100 text-brun-700' %> rounded-full text-sm font-medium hover:bg-terracotta-200 transition-colors">
+            <%= category.name %>
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+<% end %>
+
+<!-- Menu Content -->
+<% if @menu_categories.any? %>
+  <% @menu_categories.each_with_index do |category, cat_index| %>
+    <section id="category-<%= category.id %>" class="py-16 <%= cat_index.even? ? 'bg-white' : 'bg-beige-50' %> scroll-mt-36">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center mb-8">
+          <div class="w-14 h-14 <%= ['bg-terracotta-100', 'bg-olive-100', 'bg-brun-100'][cat_index % 3] %> rounded-full flex items-center justify-center mr-4">
+            <svg class="w-7 h-7 <%= ['text-terracotta-600', 'text-olive-600', 'text-brun-600'][cat_index % 3] %>" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-brun-800"><%= category.name %></h2>
+            <% if category.description.present? %>
+              <p class="text-brun-600"><%= category.description %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <% available_items = category.menu_items.available.ordered %>
+        <% if available_items.any? %>
+          <div class="grid md:grid-cols-2 gap-6">
+            <% available_items.each do |item| %>
+              <div class="card flex items-start space-x-4">
+                <div class="w-20 h-20 bg-gradient-to-br from-<%= ['terracotta', 'olive', 'brun'][cat_index % 3] %>-100 to-beige-100 rounded-lg flex-shrink-0 overflow-hidden">
+                  <% if item.photo.attached? %>
+                    <%= image_tag item.photo.variant(:thumb), class: "w-full h-full object-cover" %>
+                  <% else %>
+                    <div class="w-full h-full flex items-center justify-center">
+                      <svg class="w-10 h-10 text-<%= ['terracotta', 'olive', 'brun'][cat_index % 3] %>-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                  <% end %>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <h3 class="font-serif text-lg font-semibold text-brun-800">
+                      <%= item.name %>
+                    </h3>
+                    <span class="text-terracotta-600 font-semibold"><%= item.formatted_price %></span>
+                  </div>
+                  <% if item.description.present? %>
+                    <p class="text-sm text-brun-600 mt-1"><%= item.description %></p>
+                  <% end %>
+                  <% if item.vegetarian %>
+                    <span class="inline-block mt-2 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Vegetarien</span>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-12 bg-beige-50 rounded-xl">
+            <svg class="mx-auto h-12 w-12 text-brun-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <p class="mt-4 text-brun-500">Les plats de cette categorie seront bientot disponibles.</p>
+            <p class="text-sm text-brun-400 mt-1">Consultez notre carte sur place !</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% else %>
+  <!-- No categories message -->
+  <section class="py-20 bg-white">
+    <div class="max-w-2xl mx-auto px-4 text-center">
+      <svg class="mx-auto h-16 w-16 text-brun-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+      </svg>
+      <h2 class="mt-6 text-2xl font-serif font-bold text-brun-800">Notre carte arrive bientot !</h2>
+      <p class="mt-4 text-brun-600">
+        En attendant, n'hesitez pas a nous appeler ou a passer nous voir pour decouvrir nos plats du jour.
+      </p>
+      <a href="tel:+33983995770" class="mt-8 inline-flex items-center px-6 py-3 bg-terracotta-600 text-white font-medium rounded-lg hover:bg-terracotta-700 transition-colors">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        Nous appeler
+      </a>
+    </div>
+  </section>
+<% end %>
+
+<!-- Info box -->
+<section class="py-8 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="p-6 bg-olive-50 rounded-xl border-l-4 border-olive-500">
+      <div class="flex items-start">
+        <svg class="w-6 h-6 text-olive-500 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+          <h4 class="font-semibold text-brun-800">Produits frais et de saison</h4>
+          <p class="text-sm text-brun-600 mt-1">Notre carte evolue regulièrement selon les arrivages. Demandez nos suggestions du moment !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-beige-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-serif font-bold text-brun-800 mb-4">Envie de decouvrir notre carte ?</h2>
+    <p class="text-brun-600 text-lg mb-8">
+      Retrouvez-nous a L'Adelaide Cafe pour decouvrir tous nos plats et suggestions du moment.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <button data-action="click->reservation-modal#open" class="btn-primary text-lg">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Reserver une table
+      </button>
+      <a href="<%= @site_settings.instagram_url || 'https://instagram.com/adelaide_cafe' %>" target="_blank" rel="noopener noreferrer" class="btn-secondary text-lg">
+        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+        </svg>
+        Suivre sur Instagram
+      </a>
+    </div>
+  </div>
+</section>

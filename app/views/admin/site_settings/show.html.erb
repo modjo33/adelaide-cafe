@@ -1,0 +1,129 @@
+<% content_for :page_header do %>
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">Parametres du site</h1>
+    <%= link_to edit_admin_site_settings_path, class: "rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500" do %>
+      Modifier
+    <% end %>
+  </div>
+<% end %>
+
+<div class="space-y-6">
+  <!-- General Info -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Informations generales</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Nom du restaurant</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.restaurant_name %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Telephone</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.phone %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Email</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.email || "-" %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Instagram</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.instagram_url || "-" %></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-500">Adresse</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.address %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Section Hero (accueil)</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Titre</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.hero_title || "-" %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Sous-titre</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.hero_subtitle || "-" %></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-500">Image Hero</dt>
+          <dd class="mt-2">
+            <% if @site_setting.hero_image.attached? %>
+              <%= image_tag @site_setting.hero_image.variant(:medium), class: "h-48 rounded-lg object-cover" %>
+            <% else %>
+              <span class="text-gray-400">Aucune image</span>
+            <% end %>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Opening Hours -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Horaires d'ouverture</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="space-y-3">
+        <% days_fr = { "monday" => "Lundi", "tuesday" => "Mardi", "wednesday" => "Mercredi", "thursday" => "Jeudi", "friday" => "Vendredi", "saturday" => "Samedi", "sunday" => "Dimanche" } %>
+        <% @site_setting.opening_hours.each do |day, hours| %>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <dt class="text-sm font-medium text-gray-500"><%= days_fr[day] || day.capitalize %></dt>
+            <dd class="text-sm text-gray-900">
+              <% if hours["closed"] %>
+                Ferme
+              <% else %>
+                <%= hours["morning"] %> <% if hours["evening"] %>/ <%= hours["evening"] %><% end %>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">SEO</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-6">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Meta description</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.meta_description || "-" %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Mots-cles</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @site_setting.meta_keywords || "-" %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="px-4 py-5 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Page "Notre Histoire"</h3>
+    </div>
+    <div class="px-4 py-5 sm:p-6">
+      <% if @site_setting.about_content.present? %>
+        <div class="prose max-w-none">
+          <%= @site_setting.about_content %>
+        </div>
+      <% else %>
+        <p class="text-gray-400">Aucun contenu defini</p>
+      <% end %>
+    </div>
+  </div>
+</div>

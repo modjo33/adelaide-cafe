@@ -1,0 +1,275 @@
+<% content_for :title, "Service Traiteur - L'Adelaide Cafe | Box, Buffets, Evenements" %>
+<% content_for :meta_description, "Service traiteur L'Adelaide Cafe : box gourmandes, mini burgers, pain surprise, bouchees, viandes et plats pour vos evenements. Commande 48h a l'avance." %>
+
+<% content_for :head do %>
+  <%= menu_schema(@menu_categories, menu_name: "Menu Traiteur L'Adelaide Cafe") if @menu_categories.present? %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodService",
+    "name": "Service Traiteur L'Adelaide Cafe",
+    "description": "Service traiteur pour evenements : box gourmandes, buffets, plateaux repas",
+    "provider": {
+      "@type": "Restaurant",
+      "name": "L'Adelaide Cafe",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2 rue de la Gare",
+        "addressLocality": "Beautiran",
+        "postalCode": "33640",
+        "addressCountry": "FR"
+      }
+    },
+    "areaServed": {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 44.6989,
+        "longitude": -0.4494
+      },
+      "geoRadius": "30000"
+    },
+    "serviceType": "Traiteur",
+    "hoursAvailable": "Commande 48h a l'avance"
+  }
+  </script>
+<% end %>
+
+<!-- Hero Section -->
+<section class="relative py-20 <%= @site_settings.traiteur_header_image.attached? ? 'bg-brun-800' : 'bg-gradient-to-br from-olive-100 to-beige-100' %>">
+  <% if @site_settings.traiteur_header_image.attached? %>
+    <div class="absolute inset-0">
+      <%= image_tag @site_settings.traiteur_header_image.variant(:large), class: "w-full h-full object-cover opacity-40" %>
+    </div>
+  <% else %>
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-olive-200/30 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 left-10 w-48 h-48 bg-terracotta-200/20 rounded-full blur-3xl"></div>
+    </div>
+  <% end %>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="inline-block px-4 py-2 <%= @site_settings.traiteur_header_image.attached? ? 'bg-white/20 text-white' : 'bg-olive-100 text-olive-700' %> rounded-full text-sm font-medium mb-6">
+      Service Traiteur
+    </span>
+    <h1 class="text-4xl sm:text-5xl font-serif font-bold <%= @site_settings.traiteur_header_image.attached? ? 'text-white' : 'text-brun-800' %> mb-6">
+      Traiteur & Evenements
+    </h1>
+    <p class="text-lg <%= @site_settings.traiteur_header_image.attached? ? 'text-white/90' : 'text-brun-600' %> max-w-2xl mx-auto">
+      Box gourmandes, buffets et plateaux pour vos evenements professionnels, familiaux ou entre amis. Qualite fait maison garantie.
+    </p>
+  </div>
+</section>
+
+<!-- Important Notice -->
+<section class="bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-white py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center mb-4 md:mb-0">
+        <svg class="h-8 w-8 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div>
+          <p class="text-xl font-bold">Commande 48h a l'avance</p>
+          <p class="text-terracotta-100 text-sm">Contactez-nous pour reserver votre commande traiteur</p>
+        </div>
+      </div>
+      <button data-action="click->reservation-modal#open" class="inline-flex items-center px-6 py-3 bg-white text-terracotta-600 font-semibold rounded-lg hover:bg-terracotta-50 transition-colors cursor-pointer">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        Commander
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Navigation -->
+<% if @menu_categories.any? %>
+  <nav class="sticky z-40 bg-white shadow-sm <%= admin_signed_in? ? 'top-[7.5rem]' : 'top-20' %>">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex overflow-x-auto py-4 gap-2 scrollbar-hide">
+        <% @menu_categories.each_with_index do |category, index| %>
+          <a href="#category-<%= category.id %>" class="flex-shrink-0 px-4 py-2 <%= index == 0 ? 'bg-olive-100 text-olive-700' : 'bg-beige-100 text-brun-700' %> rounded-full text-sm font-medium hover:bg-olive-200 transition-colors">
+            <%= category.name.gsub("Traiteur - ", "") %>
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+<% end %>
+
+<!-- Traiteur Content -->
+<% if @menu_categories.any? %>
+  <%
+    # Categories qui doivent afficher des photos en grand
+    photo_categories = ["Box Gourmandes", "Box Brioches", "Pain Surprise"]
+  %>
+  <% @menu_categories.each_with_index do |category, cat_index| %>
+    <% category_name = category.name.gsub("Traiteur - ", "") %>
+    <% show_photos = photo_categories.include?(category_name) %>
+    <section id="category-<%= category.id %>" class="py-16 <%= cat_index.even? ? 'bg-white' : 'bg-beige-50' %> scroll-mt-36">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center mb-8">
+          <div class="w-14 h-14 <%= ['bg-olive-100', 'bg-terracotta-100', 'bg-brun-100'][cat_index % 3] %> rounded-full flex items-center justify-center mr-4">
+            <svg class="w-7 h-7 <%= ['text-olive-600', 'text-terracotta-600', 'text-brun-600'][cat_index % 3] %>" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-brun-800"><%= category_name %></h2>
+            <% if category.description.present? %>
+              <p class="text-brun-600"><%= category.description %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <% available_items = category.menu_items.available.ordered %>
+        <% if available_items.any? %>
+          <% if show_photos %>
+            <!-- Affichage avec photos pour Box -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <% available_items.each do |item| %>
+                <div class="bg-white rounded-xl border border-beige-200 overflow-hidden hover:shadow-xl transition-shadow group">
+                  <!-- Photo -->
+                  <div class="aspect-[4/3] bg-gradient-to-br from-beige-100 to-olive-50 relative overflow-hidden">
+                    <% if item.photo.attached? %>
+                      <%= image_tag item.photo.variant(:card), class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" %>
+                    <% else %>
+                      <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                          <div class="w-16 h-16 mx-auto mb-2 bg-beige-200/50 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-brun-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                          </div>
+                          <p class="text-sm text-brun-400">Photo a venir</p>
+                        </div>
+                      </div>
+                    <% end %>
+                    <% if item.vegetarian %>
+                      <span class="absolute top-3 left-3 px-2 py-1 bg-green-500 text-white text-xs font-medium rounded-full shadow">Vegetarien</span>
+                    <% end %>
+                  </div>
+                  <!-- Contenu -->
+                  <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                      <h3 class="font-serif text-lg font-semibold text-brun-800"><%= item.name %></h3>
+                      <span class="text-terracotta-600 font-bold text-lg whitespace-nowrap ml-2"><%= item.formatted_price %></span>
+                    </div>
+                    <% if item.description.present? %>
+                      <p class="text-sm text-brun-600 leading-relaxed"><%= item.description %></p>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <!-- Affichage classique pour les autres categories -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <% available_items.each do |item| %>
+                <div class="bg-white rounded-xl border border-beige-200 overflow-hidden hover:shadow-lg transition-shadow flex">
+                  <% if item.photo.attached? %>
+                    <div class="w-24 h-24 flex-shrink-0">
+                      <%= image_tag item.photo.variant(:thumb), class: "w-full h-full object-cover" %>
+                    </div>
+                  <% end %>
+                  <div class="p-4 flex-1 flex justify-between items-start">
+                    <div class="flex-1">
+                      <h3 class="font-serif text-base font-semibold text-brun-800"><%= item.name %></h3>
+                      <% if item.description.present? %>
+                        <p class="text-sm text-brun-600 mt-1 line-clamp-2"><%= item.description %></p>
+                      <% end %>
+                      <% if item.vegetarian %>
+                        <span class="inline-block mt-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Vegetarien</span>
+                      <% end %>
+                    </div>
+                    <span class="text-terracotta-600 font-bold text-base ml-3 whitespace-nowrap"><%= item.formatted_price %></span>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="text-center py-12 bg-beige-50 rounded-xl">
+            <p class="text-brun-500">Les produits de cette categorie seront bientot disponibles.</p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% else %>
+  <!-- No categories message -->
+  <section class="py-20 bg-white">
+    <div class="max-w-2xl mx-auto px-4 text-center">
+      <svg class="mx-auto h-16 w-16 text-brun-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+      </svg>
+      <h2 class="mt-6 text-2xl font-serif font-bold text-brun-800">Notre carte traiteur arrive bientot !</h2>
+      <p class="mt-4 text-brun-600">Contactez-nous pour connaitre nos offres traiteur.</p>
+      <button data-action="click->reservation-modal#open" class="mt-8 inline-flex items-center px-6 py-3 bg-terracotta-600 text-white font-medium rounded-lg hover:bg-terracotta-700 transition-colors cursor-pointer">
+        Nous contacter
+      </button>
+    </div>
+  </section>
+<% end %>
+
+<!-- Info boxes -->
+<section class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 bg-olive-50 rounded-xl">
+        <div class="w-12 h-12 bg-olive-100 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-olive-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-brun-800 mb-2">Commande 48h a l'avance</h3>
+        <p class="text-sm text-brun-600">Passez votre commande au moins 48 heures avant la date souhaitee.</p>
+      </div>
+      <div class="p-6 bg-terracotta-50 rounded-xl">
+        <div class="w-12 h-12 bg-terracotta-100 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-terracotta-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-brun-800 mb-2">Retrait sur place</h3>
+        <p class="text-sm text-brun-600">Recuperez votre commande directement au cafe, 2 rue de la Gare a Beautiran.</p>
+      </div>
+      <div class="p-6 bg-brun-50 rounded-xl">
+        <div class="w-12 h-12 bg-brun-100 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-brun-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+        </div>
+        <h3 class="font-semibold text-brun-800 mb-2">Sur devis</h3>
+        <p class="text-sm text-brun-600">Pour les grandes quantites ou demandes speciales, contactez-nous pour un devis personnalise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-gradient-to-br from-olive-700 to-olive-800 text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-serif font-bold mb-4">Un evenement a preparer ?</h2>
+    <p class="text-olive-100 text-lg mb-8">
+      Anniversaire, reunion de travail, aperitif entre amis... Nous preparons vos commandes avec soin.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <button data-action="click->reservation-modal#open" class="inline-flex items-center justify-center px-6 py-3 bg-white text-olive-700 font-semibold rounded-lg hover:bg-olive-50 transition-colors cursor-pointer">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        Commander
+      </button>
+      <%= link_to carte_path, class: "inline-flex items-center justify-center px-6 py-3 bg-white/10 text-white font-medium rounded-lg hover:bg-white/20 transition-colors border border-white/20" do %>
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        Voir la carte restaurant
+      <% end %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,96 @@
+fr:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d %B %Y"
+    day_names:
+      - dimanche
+      - lundi
+      - mardi
+      - mercredi
+      - jeudi
+      - vendredi
+      - samedi
+    abbr_day_names:
+      - dim
+      - lun
+      - mar
+      - mer
+      - jeu
+      - ven
+      - sam
+    month_names:
+      - ~
+      - janvier
+      - fevrier
+      - mars
+      - avril
+      - mai
+      - juin
+      - juillet
+      - aout
+      - septembre
+      - octobre
+      - novembre
+      - decembre
+    abbr_month_names:
+      - ~
+      - jan
+      - fev
+      - mar
+      - avr
+      - mai
+      - jun
+      - jul
+      - aou
+      - sep
+      - oct
+      - nov
+      - dec
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%A %d %B %Y %H:%M"
+  activerecord:
+    models:
+      admin: Admin
+      site_setting: Parametres du site
+      menu_category: Categorie de menu
+      menu_item: Plat
+      gallery_image: Image de galerie
+      daily_special: Plat du jour
+    attributes:
+      admin:
+        email: Email
+        password: Mot de passe
+      site_setting:
+        restaurant_name: Nom du restaurant
+        address: Adresse
+        phone: Telephone
+        email: Email
+      menu_category:
+        name: Nom
+        description: Description
+        visible: Visible
+      menu_item:
+        name: Nom
+        description: Description
+        price: Prix
+        vegetarian: Vegetarien
+        available: Disponible
+      gallery_image:
+        caption: Legende
+        visible: Visible
+      daily_special:
+        title: Titre
+        description: Description
+        price: Prix
+        available_on: Date
+  devise:
+    sessions:
+      new:
+        sign_in: Connexion
+    failure:
+      invalid: Email ou mot de passe invalide

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title><%= content_for(:title) || "L'Adelaide Cafe - Bar & Food a Beautiran" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="L'Adelaide Cafe">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="<%= content_for(:meta_description) || "L'Adelaide Cafe - Bar & Food a Beautiran. Cuisine fait maison avec des produits frais et de saison. Brunch, dejeuners, aperitifs et service traiteur." %>">
+    <meta name="keywords" content="restaurant, cafe, Beautiran, brunch, traiteur, fait maison, produits frais, terrasse, burger, cocktails">
+    <meta name="author" content="L'Adelaide Cafe">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="<%= content_for(:og_type) || "restaurant" %>">
+    <meta property="og:title" content="<%= content_for(:title) || "L'Adelaide Cafe - Bar & Food a Beautiran" %>">
+    <meta property="og:description" content="<%= content_for(:meta_description) || "Cuisine fait maison avec des produits frais et de saison. Brunch, dejeuners, aperitifs." %>">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="L'Adelaide Cafe">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <% if content_for?(:og_image) %>
+      <meta property="og:image" content="<%= yield :og_image %>">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+    <% else %>
+      <meta property="og:image" content="<%= request.base_url %>/icon.png">
+    <% end %>
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@adelaide_cafe">
+    <meta name="twitter:title" content="<%= content_for(:title) || "L'Adelaide Cafe" %>">
+    <meta name="twitter:description" content="<%= content_for(:meta_description) || "Cuisine fait maison avec des produits frais et de saison." %>">
+    <% if content_for?(:og_image) %>
+      <meta name="twitter:image" content="<%= yield :og_image %>">
+    <% end %>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="<%= request.original_url.split('?').first %>">
+
+    <!-- Language -->
+    <link rel="alternate" hreflang="fr" href="<%= request.original_url.split('?').first %>">
+    <link rel="alternate" hreflang="x-default" href="<%= request.original_url.split('?').first %>">
+
+    <!-- Geo tags for local SEO -->
+    <meta name="geo.region" content="FR-NAQ">
+    <meta name="geo.placename" content="Beautiran">
+    <meta name="geo.position" content="44.6989;-0.4494">
+    <meta name="ICBM" content="44.6989, -0.4494">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "L'Adelaide Cafe",
+      "alternateName": "Adelaide Cafe",
+      "description": "Bar & Food - cafe-restaurant chaleureux proposant une cuisine fait maison avec des produits frais et de saison",
+      "url": "<%= request.base_url %>",
+      "telephone": "+33983995770",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2 rue de la Gare",
+        "addressLocality": "Beautiran",
+        "postalCode": "33640",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 44.6989,
+        "longitude": -0.4494
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "17:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "15:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "18:00",
+          "closes": "22:00"
+        }
+      ],
+      "priceRange": "10-20 EUR",
+      "servesCuisine": "French",
+      "acceptsReservations": "True",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "63"
+      },
+      "sameAs": [
+        "https://www.instagram.com/adelaide_cafe"
+      ],
+      "hasMenu": {
+        "@type": "Menu",
+        "hasMenuSection": [
+          {
+            "@type": "MenuSection",
+            "name": "Brunch"
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Dejeuners"
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Apero & Cocktails"
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Desserts & Glaces"
+          }
+        ]
+      },
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Terrasse exterieure",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "A emporter",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Service traiteur",
+          "value": true
+        }
+      ]
+    }
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col" data-controller="reservation-modal">
+    <!-- Admin Bar (when logged in) -->
+    <%= render "shared/admin_bar" %>
+
+    <!-- Navigation -->
+    <%= render "shared/navbar" %>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <%= render "shared/footer" %>
+
+    <!-- Reservation Modal -->
+    <%= render "shared/reservation_modal" %>
+
+    <!-- Mobile Menu Controller -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

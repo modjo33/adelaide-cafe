@@ -1,0 +1,96 @@
+<% content_for :page_header do %>
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">Gestion de la Carte</h1>
+    <div class="flex space-x-3">
+      <%= link_to admin_menu_items_path, class: "rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
+        Voir tous les plats
+      <% end %>
+      <%= link_to new_admin_menu_category_path, class: "rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500" do %>
+        Nouvelle categorie
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div class="bg-white shadow rounded-lg">
+  <% if @menu_categories.any? %>
+    <ul role="list" class="divide-y divide-gray-200">
+      <% @menu_categories.each_with_index do |category, index| %>
+        <li class="px-4 py-4 sm:px-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center min-w-0 gap-x-4">
+              <div class="flex flex-col space-y-1">
+                <% unless index == 0 %>
+                  <%= link_to move_up_admin_menu_category_path(category), data: { turbo_method: :patch }, class: "text-gray-400 hover:text-gray-600" do %>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+                    </svg>
+                  <% end %>
+                <% end %>
+                <% unless index == @menu_categories.length - 1 %>
+                  <%= link_to move_down_admin_menu_category_path(category), data: { turbo_method: :patch }, class: "text-gray-400 hover:text-gray-600" do %>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  <% end %>
+                <% end %>
+              </div>
+              <div class="min-w-0 flex-auto">
+                <p class="text-sm font-semibold leading-6 text-gray-900">
+                  <%= category.name %>
+                  <% case category.page_type %>
+                  <% when "carte" %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-orange-100 px-2 py-1 text-xs font-medium text-orange-700">Carte</span>
+                  <% when "boissons" %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">Boissons</span>
+                  <% when "traiteur" %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Traiteur</span>
+                  <% end %>
+                  <% unless category.visible %>
+                    <span class="ml-2 inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">Masque</span>
+                  <% end %>
+                </p>
+                <p class="mt-1 text-xs leading-5 text-gray-500">
+                  <%= category.menu_items.count %> plat(s)
+                  <% if category.description.present? %>
+                    - <%= truncate(category.description, length: 50) %>
+                  <% end %>
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-x-4">
+              <%= link_to admin_menu_items_path(category_id: category.id), class: "text-sm text-gray-500 hover:text-gray-700" do %>
+                Voir les plats
+              <% end %>
+              <%= link_to new_admin_menu_item_path(category_id: category.id), class: "rounded-md bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
+                + Plat
+              <% end %>
+              <%= link_to edit_admin_menu_category_path(category), class: "text-terracotta-600 hover:text-terracotta-900" do %>
+                Modifier
+              <% end %>
+              <%= link_to admin_menu_category_path(category), data: { turbo_method: :delete, turbo_confirm: "Supprimer cette categorie et tous ses plats ?" }, class: "text-red-600 hover:text-red-900" do %>
+                Supprimer
+              <% end %>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="text-center py-12">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+      </svg>
+      <h3 class="mt-2 text-sm font-semibold text-gray-900">Aucune categorie</h3>
+      <p class="mt-1 text-sm text-gray-500">Commencez par creer des categories pour organiser votre carte.</p>
+      <div class="mt-6">
+        <%= link_to new_admin_menu_category_path, class: "inline-flex items-center rounded-md bg-terracotta-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-500" do %>
+          <svg class="-ml-0.5 mr-1.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+          </svg>
+          Nouvelle categorie
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

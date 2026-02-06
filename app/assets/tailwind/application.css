@@ -1,0 +1,90 @@
+/* Import Google Fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+/* Custom theme for L'Adelaide Cafe */
+@theme {
+  /* Warm color palette */
+  --color-terracotta-50: #fdf6f3;
+  --color-terracotta-100: #faeae3;
+  --color-terracotta-200: #f5d4c6;
+  --color-terracotta-300: #edb69e;
+  --color-terracotta-400: #e28f6d;
+  --color-terracotta-500: #d97046;
+  --color-terracotta-600: #c95a32;
+  --color-terracotta-700: #a7472a;
+  --color-terracotta-800: #893d28;
+  --color-terracotta-900: #713626;
+
+  --color-beige-50: #faf9f7;
+  --color-beige-100: #f5f3ef;
+  --color-beige-200: #e8e4dc;
+  --color-beige-300: #d9d2c5;
+  --color-beige-400: #c4b9a6;
+  --color-beige-500: #b3a48d;
+  --color-beige-600: #a59378;
+  --color-beige-700: #8a7a64;
+  --color-beige-800: #726554;
+  --color-beige-900: #5e5446;
+
+  --color-brun-50: #f9f6f4;
+  --color-brun-100: #f2ebe6;
+  --color-brun-200: #e3d4c9;
+  --color-brun-300: #d1b8a5;
+  --color-brun-400: #bb9580;
+  --color-brun-500: #a97a63;
+  --color-brun-600: #9b6855;
+  --color-brun-700: #815648;
+  --color-brun-800: #6a483e;
+  --color-brun-900: #583d35;
+
+  --color-olive-50: #f8f9f3;
+  --color-olive-100: #eef1e3;
+  --color-olive-200: #dce2c5;
+  --color-olive-300: #c3cd9e;
+  --color-olive-400: #a7b576;
+  --color-olive-500: #8a9a58;
+  --color-olive-600: #6d7b44;
+  --color-olive-700: #545f37;
+  --color-olive-800: #454d30;
+  --color-olive-900: #3b422b;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-brun-800 bg-beige-50;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-terracotta-600 text-white font-medium rounded-lg hover:bg-terracotta-700 transition-colors duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-terracotta-600 text-terracotta-600 font-medium rounded-lg hover:bg-terracotta-600 hover:text-white transition-colors duration-200;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-serif font-semibold text-brun-800 mb-4;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow duration-200;
+  }
+}
