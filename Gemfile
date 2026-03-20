@@ -23,7 +23,7 @@ gem "tailwindcss-rails"
 # gem "bcrypt", "~> 3.1.7"
 
 # Authentication
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 # Image processing for Active Storage variants
 gem "image_processing", "~> 1.2"
